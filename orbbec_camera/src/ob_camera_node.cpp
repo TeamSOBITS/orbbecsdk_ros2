@@ -1327,7 +1327,7 @@ void OBCameraNode::setupPublishers() {
           std::make_shared<image_transport_publisher>(*node_, topic, image_qos_profile);
     }
 
-    topic = "camera_info";
+    topic = name + "/camera_info";
     auto camera_info_qos = camera_info_qos_[stream_index];
     auto camera_info_qos_profile = getRMWQosProfileFromString(camera_info_qos);
     if (use_intra_process_) {
