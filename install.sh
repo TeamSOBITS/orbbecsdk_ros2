@@ -1,43 +1,8 @@
 #!/bin/bash
-
-echo "╔══╣ Install: Orbbecsdk ROS2 (STARTING) ╠══╗"
-
-
-# Keep track of the current directory
-DIR=`pwd`
-
-# Download required dependencies
-sudo apt update
-sudo apt install -y \
-    curl \
-    gnupg \
-    lsb-release \
-    libgflags-dev \
-    nlohmann-json3-dev \
-    libdw-dev
-
-# Download ROS packages
-sudo apt update
-sudo apt install -y \
-    ros-${ROS_DISTRO}-image-transport \
-    ros-${ROS_DISTRO}-image-transport-plugins \
-    ros-${ROS_DISTRO}-compressed-image-transport \
-    ros-${ROS_DISTRO}-image-publisher \
-    ros-${ROS_DISTRO}-camera-info-manager \
-    ros-${ROS_DISTRO}-diagnostic-updater \
-    ros-${ROS_DISTRO}-diagnostic-msgs \
-    ros-${ROS_DISTRO}-statistics-msgs \
-    ros-${ROS_DISTRO}-backward-ros
-
-sudo /lib/systemd/systemd-udevd --daemon
-
-cd orbbec_camera/scripts/
-sudo bash install_udev_rules.sh
-sudo udevadm control --reload-rules
-sudo udevadm trigger
-
-# Go back to previous directory
-cd ${DIR}
-
-
-echo "╚══╣ Install: Orbbecsdk ROS2 (FINISHED) ╠══╝"
+# Installs the Orbbec udev rules; ROS and system dependencies come from rosdep (package.xml).
+set -e
+echo "╔══╣ Install: OrbbecSDK ROS2 (STARTING) ╠══╗"
+# Containers run no udev daemon; the rules need one to apply.
+pgrep -x systemd-udevd >/dev/null || sudo /lib/systemd/systemd-udevd --daemon
+sudo bash "$(dirname "$0")/orbbec_camera/scripts/install_udev_rules.sh"
+echo "╚══╣ Install: OrbbecSDK ROS2 (FINISHED) ╠══╝"
