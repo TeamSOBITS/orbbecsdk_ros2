@@ -34,12 +34,17 @@
     </joint>
 
     <link name="${tf_prefix}camera_link">
+      <!-- Gemini 336L datasheet (orbbec.com): 135 g, 124 x 29 x 27.7 mm. This link holds 135 g minus the other
+           links (10.01 g), as a solid box at the housing mesh centre; the box is also the collision. -->
       <inertial>
-        <origin xyz="0.00287577972418718 0.000617475958990782 0.0141094270811986" rpy="0 0 0" />
-        <mass value="0.0330710167577971" />
-        <inertia ixx="4.44764516625696E-05" ixy="5.53948591538607E-08" ixz="-2.79060738018455E-08"
-                 iyy="3.07720636867613E-06" iyz="1.65209163393457E-07" izz="4.23385079682874E-05" />
+        <origin xyz="-0.00942 -0.0475 0.0" rpy="0 0 0" />
+        <mass value="0.12499" />
+        <inertia ixx="1.6892E-04" ixy="0" ixz="0" iyy="1.6752E-05" iyz="0" izz="1.6815E-04" />
       </inertial>
+      <collision>
+        <origin xyz="-0.00942 -0.0475 0.0" rpy="0 0 0" />
+        <geometry><box size="0.0277 0.124 0.029" /></geometry>
+      </collision>
       <visual>
         <origin xyz="-0.011715 -0.0475 -0.014311" rpy="0 0 0" />
         <geometry><mesh filename="${mesh_path}base_link.STL" /></geometry>
